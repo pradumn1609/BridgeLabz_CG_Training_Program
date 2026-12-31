@@ -1,0 +1,13 @@
+public class AccessRights {
+    public static void main(String[] args) {
+        int code = 5;
+
+        String view = (code & 1) != 0 ? "Yes" : "No";
+        String edit = (code & 2) != 0 ? "Yes" : "No";
+        String delete = (code & 4) != 0 ? "Yes" : "No";
+
+        System.out.println("Code " + code + " -> View: " + view
+                           + " | Edit: " + edit
+                           + " | Delete: " + delete);
+    }
+}
