@@ -1,0 +1,27 @@
+public class StockProfit {
+    public static void main(String[] args) {
+        int[] prices = {70, 15, 50, 30, 65, 40};
+
+        int min = prices[0];
+        int maxProfit = 0;
+        int buy = 0, sell = 0;
+
+        for (int i = 1; i < prices.length; i++) {
+            int profit = prices[i] - min;
+
+            if (profit > maxProfit) {
+                maxProfit = profit;
+                buy = min;
+                sell = prices[i];
+            }
+
+            min = Math.min(min, prices[i]);
+        }
+
+        System.out.print("Best Trade Profit: Rs " + maxProfit);
+
+        if (maxProfit > 0)
+            System.out.print(" (Buy @ Rs " + buy
+                             + ", Sell @ Rs " + sell + ")");
+    }
+}
